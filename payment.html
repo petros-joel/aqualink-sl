@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AquaLink Payment</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<section class="container">
+
+
+<h2>
+AquaLink Subscription Payment
+</h2>
+
+
+
+<label>
+Choose Payment Method
+</label>
+
+
+<select id="method" onchange="paymentType()">
+
+<option>
+Select Method
+</option>
+
+<option>
+Bank Payment
+</option>
+
+
+<option>
+Orange Money
+</option>
+
+
+<option>
+Afrimoney
+</option>
+
+
+<option>
+QMoney
+</option>
+
+
+</select>
+
+
+
+
+
+
+<div id="bankArea">
+
+
+<label>
+Select Bank
+</label>
+
+
+<select id="bank">
+
+
+<option>
+Sierra Leone Commercial Bank
+</option>
+
+
+<option>
+Sky Bank
+</option>
+
+
+<option>
+UBA Bank
+</option>
+
+
+<option>
+Zenith Bank
+</option>
+
+
+<option>
+Access Bank
+</option>
+
+
+<option>
+Other Sierra Leone Bank
+</option>
+
+
+</select>
+
+
+
+<input 
+id="accountName"
+placeholder="Account Name">
+
+
+<input
+id="accountNumber"
+placeholder="Account Number">
+
+
+</div>
+
+
+
+
+
+
+
+
+<div id="mobileArea" style="display:none;">
+
+
+<input
+id="mobileNumber"
+placeholder="Mobile Money Number">
+
+
+</div>
+
+
+
+
+
+
+
+
+<input
+id="amount"
+placeholder="Amount (LE)">
+
+
+
+<input
+id="transaction"
+placeholder="Transaction ID">
+
+
+
+
+
+<button onclick="submitPayment()">
+
+Confirm Payment
+
+</button>
+
+
+
+</section>
+
+
+
+
+
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AquaLink Customer Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="logo">
+💧 AquaLink S/L Dashboard
+</div>
+
+
+<nav>
+
+<a href="index.html">Home</a>
+
+</nav>
+
+</header>
+
+
+
+
+
+<section>
+
+<h2>
+Customer Dashboard
+</h2>
+
+
+<div class="dashboard-card">
+
+
+<h3>
+Welcome,
+<span id="customerName">
+Customer
+</span>
+</h3>
+
+
+<p>
+AquaLink Card Number:
+</p>
+
+
+<h2 id="cardNumber">
+AQL000000
+</h2>
+
+
+
+<p>
+Card Status:
+<span>
+Active
+</span>
+</p>
+
+
+<hr>
+
+
+<h3>
+Current Water Balance
+</h3>
+
+
+<h1>
+
+<span id="balance">
+0
+</span>
+
+Gallons
+
+</h1>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+<section>
+
+
+<h2>
+Buy Water Subscription
+</h2>
+
+
+
+<div class="plans">
+
+
+<div class="plan">
+
+<h3>
+Basic
+</h3>
+
+<p>
+25 Gallons
+</p>
+
+<p>
+LE 50
+</p>
+
+
+<button onclick="goPayment(25,50)">
+Purchase
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="plan">
+
+<h3>
+Family
+</h3>
+
+<p>
+100 Gallons
+</p>
+
+<p>
+LE 200
+</p>
+
+<button onclick="goPayment(100,200)">
+Purchase
+</button>
+
+
+</div>
+
+
+
+
+
+
+<div class="plan">
+
+<h3>
+Premium
+</h3>
+
+
+<p>
+500 Gallons
+</p>
+
+
+<p>
+LE 1000
+</p>
+
+
+<button onclick="goPayment(500,1000)">
+Purchase
+</button>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section>
+
+
+<h2>
+Water Usage Tracking
+</h2>
+
+
+<div class="dashboard-card">
+
+
+<p>
+Purchased:
+<span id="purchased">
+0
+</span>
+Gallons
+
+</p>
+
+
+<p>
+Used:
+130 Gallons
+</p>
+
+
+<p>
+Remaining:
+<span id="remaining">
+0
+</span>
+
+Gallons
+
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section>
+
+
+<h2>
+Payment History
+</h2>
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>
+Date
+</th>
+
+
+<th>
+Amount
+</th>
+
+
+<th>
+Water
+</th>
+
+
+<th>
+Transaction ID
+</th>
+
+
+</tr>
+
+</thead>
+
+
+<tbody id="payments">
+
+
+</tbody>
+
+
+</table>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section>
+
+
+<h2>
+Card Services
+</h2>
+
+
+<button onclick="reportCard()">
+
+Report Lost Card
+
+</button>
+
+
+
+<button onclick="replaceCard()">
+
+Replace Card
+
+</button>
+
+
+</section>
+
+
+
+
+
+
+
+<footer>
+
+© 2026 AquaLink S/L
+
+</footer>
+
+
+
+
+
+<script src="script.js"></script>
+
+
+<script>
+
+
+function loadDashboard(){
+
+
+let user =
+JSON.parse(
+localStorage.getItem("currentUser")
+);
+
+
+
+if(!user){
+
+alert("Please login first");
+
+window.location.href="index.html";
+
+return;
+
+}
+
+
+
+document.getElementById(
+"customerName"
+).innerHTML=user.name;
+
+
+
+document.getElementById(
+"cardNumber"
+).innerHTML=user.card;
+
+
+
+document.getElementById(
+"balance"
+).innerHTML=user.balance;
+
+
+
+document.getElementById(
+"remaining"
+).innerHTML=user.balance;
+
+
+
+document.getElementById(
+"purchased"
+).innerHTML=user.balance;
+
+
+
+let paymentBox =
+document.getElementById("payments");
+
+
+
+paymentBox.innerHTML="";
+
+
+
+user.payments.forEach(payment=>{
+
+
+let row=document.createElement("tr");
+
+
+row.innerHTML=`
+
+<td>${payment.date}</td>
+
+<td>LE ${payment.amount}</td>
+
+<td>${payment.water} Gallons</td>
+
+<td>${payment.transaction}</td>
+
+`;
+
+
+
+paymentBox.appendChild(row);
+
+
+
+});
+
+
+}
+
+
+
+
+window.onload=loadDashboard;
+
+
+
+</script>
+
+
+</body>
+
+</html>

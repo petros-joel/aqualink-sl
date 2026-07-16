@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AquaLink Customer Dashboard</title>
+
+<link rel="stylesheet" href="dashboard.css">
+
+</head>
+
+
+<body>
+
+
+
+<header>
+
+<h1>
+💧 AquaLink Customer Portal
+</h1>
+
+
+<a href="index.html">
+Logout
+</a>
+
+
+</header>
+
+
+
+
+
+
+
+<main>
+
+
+
+<section class="profile">
+
+
+<h2>
+Welcome,
+<span id="customerName">
+Customer
+</span>
+
+</h2>
+
+
+<p>
+Manage your AquaLink Card, subscriptions and water usage.
+</p>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+<section class="card-area">
+
+
+<div class="digital-card">
+
+
+<h3>
+AquaLink Smart Card
+</h3>
+
+
+<p>
+Card Number
+</p>
+
+
+<h2 id="cardNumber">
+AQL000000
+</h2>
+
+
+
+<div class="qr">
+
+QR CODE
+
+</div>
+
+
+
+<p>
+Status:
+<span class="active">
+Active
+</span>
+
+</p>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section class="stats">
+
+
+
+<div>
+
+<h3>
+Water Balance
+</h3>
+
+
+<h1>
+
+<span id="balance">
+0
+
+</span>
+
+GAL
+
+</h1>
+
+
+</div>
+
+
+
+
+
+<div>
+
+<h3>
+Subscription
+</h3>
+
+
+<p id="subscription">
+
+None
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div>
+
+<h3>
+Expiry Date
+</h3>
+
+
+<p>
+30/08/2026
+</p>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<section>
+
+
+<h2>
+Buy Water Credits
+</h2>
+
+
+
+<div class="plans">
+
+
+
+<button onclick="buyWater(25,50)">
+
+25 Gallons
+<br>
+LE 50
+
+</button>
+
+
+
+
+
+<button onclick="buyWater(100,200)">
+
+100 Gallons
+<br>
+LE 200
+
+</button>
+
+
+
+
+
+
+<button onclick="buyWater(500,1000)">
+
+500 Gallons
+<br>
+LE 1000
+
+</button>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section>
+
+
+<h2>
+Usage Tracking
+</h2>
+
+
+
+<div class="usage">
+
+
+<p>
+Purchased:
+<span id="purchased">
+0
+</span>
+Gallons
+
+</p>
+
+
+<p>
+Used:
+130 Gallons
+
+</p>
+
+
+
+<p>
+Remaining:
+<span id="remaining">
+0
+</span>
+
+Gallons
+
+</p>
+
+
+</div>
+
+
+
+
+<canvas id="chart">
+
+</canvas>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section>
+
+
+<h2>
+Payment History
+</h2>
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>
+Date
+</th>
+
+
+<th>
+Amount
+</th>
+
+
+<th>
+Water
+</th>
+
+
+<th>
+Transaction
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="paymentTable">
+
+
+</tbody>
+
+
+
+</table>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section>
+
+
+<h2>
+Card Services
+</h2>
+
+
+
+<button onclick="reportCard()">
+
+Report Lost Card
+
+</button>
+
+
+
+<button onclick="replaceCard()">
+
+Replace Card
+
+</button>
+
+
+
+</section>
+
+<section>
+
+<h2>
+Customer Complaints
+</h2>
+
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+<th>Phone</th>
+<th>Complaint</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="complaintTable">
+
+</tbody>
+
+
+</table>
+
+
+</section>
+
+
+
+
+
+
+</main>
+
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="script.js"></script>
+
+
+
+<script>
+
+
+function loadCustomer(){
+
+
+let user =
+JSON.parse(
+localStorage.getItem("currentUser")
+);
+
+
+
+if(!user)
+return;
+
+
+
+document.getElementById(
+"customerName"
+).innerHTML=user.name;
+
+
+
+document.getElementById(
+"cardNumber"
+).innerHTML=user.card;
+
+
+
+document.getElementById(
+"balance"
+).innerHTML=user.balance;
+
+
+
+document.getElementById(
+"subscription"
+).innerHTML=user.subscription;
+
+
+
+document.getElementById(
+"remaining"
+).innerHTML=user.balance;
+
+
+
+let table =
+document.getElementById(
+"paymentTable"
+);
+
+
+
+table.innerHTML="";
+
+
+
+user.payments.forEach(p=>{
+
+
+let row=document.createElement("tr");
+
+
+row.innerHTML=`
+
+<td>${p.date}</td>
+
+<td>LE ${p.amount}</td>
+
+<td>${p.water} GAL</td>
+
+<td>${p.transaction}</td>
+
+`;
+
+
+
+table.appendChild(row);
+
+
+
+});
+
+
+
+}
+
+
+
+window.onload=loadCustomer;
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
